@@ -1,0 +1,226 @@
+---
+title: "R-squared"
+
+date: "2026-09-19"
+output: html_document
+---
+
+## Question 1: dat2
+
+```{r}
+library(tidyverse)
+
+dat2 <- read_tsv("dat2.txt", show_col_types = FALSE)
+
+dat2
+
+xbar2 <- mean(dat2$x)
+ybar2 <- mean(dat2$y)
+
+xbar2
+ybar2
+
+
+SSX2 <- sum((dat2$x - xbar2)^2)
+
+SSXY2 <- sum(
+  (dat2$x - xbar2) * (dat2$y - ybar2)
+)
+
+SSX2
+SSXY2
+
+
+beta1_2 <- SSXY2 / SSX2
+beta0_2 <- ybar2 - beta1_2 * xbar2
+
+beta1_2
+beta0_2
+
+SST2 <- sum((dat2$y - ybar2)^2)
+SST2
+
+yhat2 <- beta0_2 + beta1_2 * dat2$x
+SSR2 <- sum((yhat2 - ybar2)^2)
+SSR2
+
+SSE2 <- sum((dat2$y - yhat2)^2)
+SSE2
+
+R2_2 <- SSR2 / SST2
+R2_2
+
+model2 <- lm(y ~ x, data = dat2)
+summary(model2)
+
+#My R-squared was 0.7499. R's Multiple R-squared was also about 0.7499, so they match.
+```
+```{r}
+plot(dat2$x, dat2$y, main = "dat2: SST")
+abline(h = ybar2, col = "blue")
+segments(dat2$x, ybar2, dat2$x, dat2$y, col = "red")
+```
+```{r}
+
+plot(dat2$x, dat2$y, main = "dat2: SSR")
+abline(h = ybar2, col = "blue")
+abline(model2, col = "green")
+segments(dat2$x, ybar2, dat2$x, yhat2, col = "red")
+```
+```{r}
+plot(dat2$x, dat2$y, main = "dat2: SSE")
+abline(model2, col = "green")
+segments(dat2$x, yhat2, dat2$x, dat2$y, col = "red")
+```
+
+
+
+
+
+## Question 2: dat3
+```{r}
+dat3 <- read_tsv("dat3.txt", show_col_types = FALSE)
+
+head(dat3)
+
+
+xbar3 <- mean(dat3$x)
+ybar3 <- mean(dat3$y)
+
+SSX3 <- sum((dat3$x - xbar3)^2)
+
+SSXY3 <- sum(
+  (dat3$x - xbar3) * (dat3$y - ybar3)
+)
+
+beta1_3 <- SSXY3 / SSX3
+beta0_3 <- ybar3 - beta1_3 * xbar3
+
+xbar3
+ybar3
+SSX3
+SSXY3
+beta1_3
+beta0_3
+
+yhat_neg1 <- beta0_3 + beta1_3 * (-1)
+yhat_3 <- beta0_3 + beta1_3 * 3
+
+yhat_neg1
+yhat_3
+
+
+#For dat3, SSX = 83.792 and SSXY = -38.3066. The slope is -0.4572 and the intercept is 2.2123.
+
+SST3 <- sum((dat3$y - ybar3)^2)
+SST3
+
+yhat3 <- beta0_3 + beta1_3 * dat3$x
+SSR3 <- sum((yhat3 - ybar3)^2)
+SSR3
+
+SSE3 <- sum((dat3$y - yhat3)^2)
+SSE3
+
+R2_3 <- SSR3 / SST3
+R2_3
+
+model3 <- lm(y ~ x, data = dat3)
+summary(model3)
+
+#My R-squared for dat3 was about 0.6797. R's Multiple R-squared was also about 0.6797, so they match.
+
+
+```
+
+
+```{r}
+plot(dat3$x, dat3$y, main = "dat3: SST")
+abline(h = ybar3, col = "blue")
+segments(dat3$x, ybar3, dat3$x, dat3$y, col = "red")
+```
+
+```{r}
+plot(dat3$x, dat3$y, main = "dat3: SSR")
+abline(h = ybar3, col = "blue")
+abline(model3, col = "green")
+segments(dat3$x, ybar3, dat3$x, yhat3, col = "red")
+```
+
+```{r}
+plot(dat3$x, dat3$y, main = "dat3: SSE")
+abline(model3, col = "green")
+segments(dat3$x, yhat3, dat3$x, dat3$y, col = "red")
+```
+
+
+
+
+## Question 3: dat4
+```{r}
+dat4 <- read_tsv("dat4.txt", show_col_types = FALSE)
+
+xbar4 <- mean(dat4$x)
+ybar4 <- mean(dat4$y)
+
+SSX4 <- sum((dat4$x - xbar4)^2)
+
+SSXY4 <- sum(
+  (dat4$x - xbar4) * (dat4$y - ybar4)
+)
+
+beta1_4 <- SSXY4 / SSX4
+beta0_4 <- ybar4 - beta1_4 * xbar4
+
+SSX4
+SSXY4
+beta1_4
+beta0_4
+
+#For dat4, SSX = 19506.12 and SSXY = 37555.98. The slope is 1.9253 and the intercept is 29.7918.
+
+SST4 <- sum((dat4$y - ybar4)^2)
+SST4
+
+yhat4 <- beta0_4 + beta1_4 * dat4$x
+SSR4 <- sum((yhat4 - ybar4)^2)
+SSR4
+
+SSE4 <- sum((dat4$y - yhat4)^2)
+SSE4
+
+R2_4 <- SSR4 / SST4
+R2_4
+
+model4 <- lm(y ~ x, data = dat4)
+summary(model4)
+
+#My R-squared for dat4 was about 0.9184. R's Multiple R-squared was also about 0.9184, so they match.
+
+
+
+```
+```{r}
+plot(dat4$x, dat4$y, main = "dat4: SST")
+abline(h = ybar4, col = "blue")
+segments(dat4$x, ybar4, dat4$x, dat4$y, col = "red")
+```
+```{r}
+plot(dat4$x, dat4$y, main = "dat4: SSR")
+abline(h = ybar4, col = "blue")
+abline(model4, col = "green")
+segments(dat4$x, ybar4, dat4$x, yhat4, col = "red")
+```
+```{r}
+plot(dat4$x, dat4$y, main = "dat4: SSE")
+abline(model4, col = "green")
+segments(dat4$x, yhat4, dat4$x, dat4$y, col = "red")
+```
+
+## Question 4: Hand-Drawn Graph
+
+##OLS stands for Ordinary Least Squares. LSE stands for Least Squares Estimation. \
+##Another name for R-squared is the coefficient of determination.
+
+![](dat3_sketch.png)
+
